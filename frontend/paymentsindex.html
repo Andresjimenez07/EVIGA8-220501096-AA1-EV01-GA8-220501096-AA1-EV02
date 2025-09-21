@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pasarela de Pago - Aymeled</title>
+  <link rel="stylesheet" href="paymentsindex.css" />
+</head>
+<body>
+  <header class="header">
+  <div class="volver-inicio">
+    <a href="starindex.html" title="Volver al inicio">🏠</a>
+  </div>
+</header>
+
+
+  <main class="container">
+    <h2>Selecciona productos</h2>
+
+    <div class="grid">
+
+      <!-- Columna 1: Datos para el envío -->
+      <section class="datos-envio">
+        <h3>Datos para el envío</h3>
+        <form>
+          <input type="text" placeholder="Apellido (s)" required>
+          <input type="text" placeholder="Nombre (s)" required>
+          <input type="tel" placeholder="Número teléfono" required>
+          <input type="email" placeholder="Correo electrónico" required>
+          <input type="text" placeholder="Descripción" required>
+          <input type="text" placeholder="Departamento" required>
+          <input type="text" placeholder="Ciudad" required>
+          <textarea placeholder="Notas para el proveedor"></textarea>
+        </form>
+      </section>
+
+      <!-- Columna 2: Transportadora -->
+      <!-- Columna 2: Transportadora -->
+<section class="transportadora">
+  <div class="logos">
+    <img src="./src/img/interrapidisimo.png" alt="Inter Rapidísimo">
+    <img src="./src/img/envia.png" alt="Envia">
+  </div>
+  <h3>Transportadora</h3>
+</section>
+
+      <!-- Columna 3: Pedido -->
+      <section class="pedido">
+        <h3>Pedido</h3>
+        <div class="producto">
+          <p><strong>Led Premium H4 De 28000</strong></p>
+          <p>Precio: $193.016</p>
+          <p>Stock: 199</p>
+        </div>
+
+        <div class="resumen">
+          <h4>Resumen de orden</h4>
+          <p>Producto: Led Premium H4 De 28000 x1</p>
+          <p>Precio: $193.016</p>
+
+          <label for="cantidad">Cantidad</label>
+          <input type="number" id="cantidad" value="1" min="1">
+
+          <p><strong>Subtotal:</strong> $193.016</p>
+          <p><strong>Total:</strong> $193.016</p>
+
+          <div class="botones">
+            <button class="cancelar">Cancelar</button>
+            <button class="procesar">Procesar</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo - Aymeled</title>
+  <link rel="stylesheet" href="catalogindex.css">
+  <style>
+    /* Panel del carrito */
+    .carrito-panel {
+      position: fixed;
+      right: -400px;
+      top: 0;
+      width: 350px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -2px 0 5px rgba(0,0,0,.3);
+      padding: 20px;
+      transition: right 0.3s;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+    .carrito-panel.abierto {
+      right: 0;
+    }
+    .carrito-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .carrito-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .carrito-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .carrito-item span {
+      font-size: 14px;
+    }
+    .btn-agregar {
+      margin-top: 8px;
+      padding: 5px 10px;
+      background: #222;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+    .btn-agregar:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="./src/img/logoa.png" alt="Aymeled" class="logo-img">
+    </div>
+    <nav>
+      <a href="starindex.html">Inicio</a>
+      <a href="#">Catálogo</a>
+      <a href="#">Ayuda</a>
+      <a href="starindex.html">Contacto</a>
+    </nav>
+    <div class="iconos">
+      <input type="text" placeholder="🔍 Buscar productos">
+      <!-- 🔽 ahora el carrito abre el panel -->
+      <span class="carrito" onclick="toggleCarrito()">🛒</span>
+      <span class="icono-perfil" onclick="window.location.href='starindex.html'">👤</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="titulo-catalogo">TODOS LOS PRODUCTOS</div>
+
+    <div class="productos">
+      <!-- Producto genérico -->
+      <div class="producto">
+        <div class="imagen-producto"></div>
+        <div class="info-producto">
+          <div class="nombre">producto1</div>
+          <div class="stock">Stock: 5</div>
+          <button class="btn-agregar" onclick="agregarAlCarrito('producto1', 324500)">Agregar</button>
+        </div>
+      </div>
+
+      <div class="producto">
+        <div class="imagen-producto"></div>
+        <div class="info-producto">
+          <div class="nombre">producto2</div>
+          <div class="stock">Stock: 8</div>
+          <button class="btn-agregar" onclick="agregarAlCarrito('producto2', 680500)">Agregar</button>
+        </div>
+      </div>
+
+      <div class="producto">
+        <div class="imagen-producto"></div>
+        <div class="info-producto">
+          <div class="nombre">Producto X</div>
+          <div class="stock">Stock: 10</div>
+          <button class="btn-agregar" onclick="agregarAlCarrito('Producto X', 150000)">Agregar</button>
+        </div>
+      </div>
+
+      <!-- Los demás productos quedan igual -->
+      <div class="producto">
+        <div class="imagen-producto"></div>
+        <div class="info-producto">
+          <div class="nombre">Producto</div>
+          <div class="stock">Stock: #</div>
+          <button class="btn-agregar" onclick="agregarAlCarrito('Producto', 100000)">Agregar</button>
+        </div>
+      </div>
+
+      <div class="producto">
+        <div class="imagen-producto"></div>
+        <div class="info-producto">
+          <div class="nombre">Producto</div>
+          <div class="stock">Stock: #</div>
+          <button class="btn-agregar" onclick="agregarAlCarrito('Producto', 100000)">Agregar</button>
+        </div>
+      </div>
+
+      <div class="producto">
+        <div class="imagen-producto"></div>
+        <div class="info-producto">
+          <div class="nombre">Producto</div>
+          <div class="stock">Stock: #</div>
+          <button class="btn-agregar" onclick="agregarAlCarrito('Producto', 100000)">Agregar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Carrito lateral -->
+  <div id="carritoPanel" class="carrito-panel">
+    <div class="carrito-header">
+      <h2>Carrito</h2>
+      <button onclick="toggleCarrito()">❌</button>
+    </div>
+    <ul id="listaCarrito"></ul>
+    <p><b>Total:</b> $<span id="totalCarrito">0</span></p>
+    <button onclick="vaciarCarrito()">Vaciar carrito</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Aymeled - Todos los derechos reservados</p>
+    <div class="contacto">
+      <p>📞 Teléfono: 123-456-7890</p>
+      <p>📧 Correo: soporte@aymeled.com</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    let carrito = [];
+
+    function toggleCarrito() {
+      document.getElementById("carritoPanel").classList.toggle("abierto");
+      mostrarCarrito();
+    }
+
+    function agregarAlCarrito(nombre, precio) {
+      // Verificar si ya existe el producto en el carrito
+      let producto = carrito.find(p => p.nombre === nombre);
+      if (producto) {
+        producto.cantidad++;
+      } else {
+        carrito.push({nombre, precio, cantidad: 1});
+      }
+      mostrarCarrito();
+    }
+
+    function mostrarCarrito() {
+      const lista = document.getElementById("listaCarrito");
+      const total = document.getElementById("totalCarrito");
+      lista.innerHTML = "";
+      let suma = 0;
+
+      carrito.forEach((item, i) => {
+        suma += item.precio * item.cantidad;
+        lista.innerHTML += `
+          <li class="carrito-item">
+            <span>${item.nombre} x${item.cantidad}</span>
+            <span>$${item.precio * item.cantidad}</span>
+            <button onclick="eliminarDelCarrito(${i})">❌</button>
+          </li>`;
+      });
+
+      total.textContent = suma;
+    }
+
+    function eliminarDelCarrito(index) {
+      carrito.splice(index, 1);
+      mostrarCarrito();
+    }
+
+    function vaciarCarrito() {
+      carrito = [];
+      mostrarCarrito();
+    }
+  </script>
+
+</body>
+</html>

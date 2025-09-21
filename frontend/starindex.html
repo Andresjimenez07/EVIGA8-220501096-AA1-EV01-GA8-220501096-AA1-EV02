@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Aymeled</title>
+  <!-- Reiniciar estilos del sitio -->
+   <link rel="stylesheet" href="normalize.css">
+  <!-- Estilos del homepage -->
+  <link rel="stylesheet" href="starindex.css">
+  <link rel="stylesheet" href="news_section.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+  <!-- Navbar fija -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__container">
+      <div class="navbar__logo">Aymeled</div>
+
+      <button class="navbar__toggle" id="navbar-toggle" aria-label="Abrir menú">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" class="size-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+
+      <ul class="navbar__menu" id="navbar-menu">
+        <li class="navbar__item"><a href="#home" class="navbar__link">Inicio</a></li>
+        <li class="navbar__item"><a href="#news" class="navbar__link">Novedades</a></li>
+        <li class="navbar__item"><a href="./catalogindex.html" class="navbar__link">Catalogo</a></li>
+        <li class="navbar__item"><a href="#about" class="navbar__link">Sobre Nosotros</a></li>
+      </ul>
+
+      <div id="containerIcons" class="navbar__icons">
+        <form class="navbar__search-form" id="searchForm">
+          <input
+            type="text"
+            class="navbar__search-input"
+            placeholder="Buscar..."
+          />
+        </form>
+        <a id="buttonSearch" class="navbar__icon" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#ffffff" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+        </a>
+        <a href="./paymentsindex.html" class="navbar__icon" aria-label="Carrito">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+          </svg>
+        </a>
+        <a href="./loginindex.html" class="navbar__icon" aria-label="Perfil">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+  <!-- Home -->
+  <section id="home" class="home">
+    <video src="./src/videos/background.mp4" loop autoplay muted></video>
+    <div class="home__filter"></div>
+    <h2>Ilumina tu mundo, transforma tu espacio</h2>
+    <a href="#news" class="next_section">Descubre mas</a>
+  </section>
+
+  <!-- Novedades -->
+  <section class="news" id="news">
+    <div class="header_section">
+      <img src="./src/img/news_section.jpg" alt="">
+      <div class="header_content">
+        <h2>Novedades</h2>
+      </div>
+    </div>
+    <div class="container_cards">
+      <div class="product-card">
+        <img class="product-image" src="./src/img/led1.png" alt="Producto" />
+        <div class="product-content">
+          <div class="product-title">producto1</div>
+          <div class="product-description">
+            Con una intensidad de iluminación de 6.000 LM y un diseño muy compacto para mejorar los faros del vehículo con luz LED blanca proporcionando un aspecto elegante.
+
+.
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$137</div>
+            <button class="add-button">🛒 Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-image" src="./src/img/led1.png" alt="Producto" />
+        <div class="product-content">
+          <div class="product-title">producto2</div>
+          <div class="product-description">
+            Con una intensidad de iluminación de 6.000 LM y un diseño muy compacto para mejorar los faros del vehículo con luz LED blanca proporcionando un aspecto elegante. .
+.
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$137</div>
+            <button class="add-button">🛒 Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-image" src="./src/img/led1.png" alt="Producto" />
+        <div class="product-content">
+          <div class="product-title">producto3</div>
+          <div class="product-description">
+            Con una intensidad de iluminación de 6.000 LM y un diseño muy compacto para mejorar los faros del vehículo con luz LED blanca proporcionando un aspecto elegante. .
+.
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$137</div>
+            <button class="add-button">🛒 Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-image" src="./src/img/led1.png" alt="Producto" />
+        <div class="product-content">
+          <div class="product-title">producto4</div>
+          <div class="product-description">
+            Con una intensidad de iluminación de 6.000 LM y un diseño muy compacto para mejorar los faros del vehículo con luz LED blanca proporcionando un aspecto elegante. .
+.
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$137</div>
+            <button class="add-button">🛒 Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-image" src="./src/img/led1.png" alt="Producto" />
+        <div class="product-content">
+          <div class="product-title">producto5</div>
+          <div class="product-description">
+            Con una intensidad de iluminación de 6.000 LM y un diseño muy compacto para mejorar los faros del vehículo con luz LED blanca proporcionando un aspecto elegante. .
+.
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$137</div>
+            <button class="add-button">🛒 Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Nosotros -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="top-content">
+        <div class="text-content">
+          <h2>Sobre Nosotros</h2>
+          <p>
+            En <strong>Aymeled</strong> nos especializamos en ofrecer soluciones de iluminación LED modernas, eficientes y personalizadas para hogares, negocios y proyectos industriales. Nuestro objetivo es iluminar tu mundo con tecnología de punta, ahorrando energía sin perder estilo.
+          </p>
+        </div>
+      </div>
+
+      <form class="contact-form">
+        <h3>Contáctanos</h3>
+        <input type="text" placeholder="Tu nombre" required />
+        <input type="email" placeholder="Tu correo" required />
+        <textarea placeholder="Tu mensaje" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-logo">Aymeled</div>
+
+    <div class="footer-links">
+      <a href="#">Inicio</a>
+      <a href="#">Productos</a>
+      <a href="#">Sobre Nosotros</a>
+      <a href="#">Contacto</a>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Aymeled. Todos los derechos reservados.
+    </div>
+  </footer>
+</body>
+
+<script src="./menu.js"></script>
+</html>

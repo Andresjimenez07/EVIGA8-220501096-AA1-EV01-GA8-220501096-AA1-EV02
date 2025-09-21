@@ -1,0 +1,110 @@
+/* Fondo degradado LED */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f0f1a, #1b1b2f, #0d0d0d);
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Overlay con textura sutil */
+.register-background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('fondo-carro-led.jpg') center/cover no-repeat;
+  filter: brightness(0.4) blur(2px);
+  z-index: -1;
+}
+
+/* Card */
+.register-container {
+  background: rgba(20, 20, 30, 0.95);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.4);
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Título */
+.register-container h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+  color: #0af;
+}
+
+.description {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: #aaa;
+}
+
+/* Inputs con iconos */
+.form-group {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+
+.form-group i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #777;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 12px 12px 38px;
+  border: none;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  box-shadow: 0 0 10px #0af;
+}
+
+/* Botón LED */
+.btn-crear {
+  background: #0af;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-crear:hover {
+  background: #08c;
+  box-shadow: 0 0 15px #0af, 0 0 30px #0af;
+}
+
+/* Link */
+.action-row {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.action-row a {
+  color: #0af;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.action-row a:hover {
+  text-decoration: underline;
+}

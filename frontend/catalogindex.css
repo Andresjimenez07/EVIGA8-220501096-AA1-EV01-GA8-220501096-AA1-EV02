@@ -1,0 +1,175 @@
+/* Estilos generales dark */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1e1e1e;
+  padding: 12px 40px;
+  border-bottom: 1px solid #333;
+}
+
+header .logo-img {
+  height: 40px;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #f5f5f5;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+nav a:hover {
+  color: #6c63ff;
+}
+
+.iconos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconos input {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #2a2a2a;
+  color: #f5f5f5;
+}
+
+/* TÍTULO */
+.titulo-catalogo {
+  margin: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* GRID PRODUCTOS */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.producto {
+  background: #1e1e1e;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.producto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.6);
+}
+
+.imagen-producto {
+  width: 100%;
+  height: 150px;
+  background: #333;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.info-producto .nombre {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.info-producto .stock {
+  color: #bbb;
+  font-size: 14px;
+}
+
+/* FOOTER */
+footer {
+  background: #1e1e1e;
+  color: #bbb;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+}
+footer p {
+  margin: 4px 0;
+}
+
+#carritoPanel {
+  position: fixed;
+  top: 60px; /* debajo de la barra */
+  right: 20px;
+  background-color: #ffffff;   /* fondo blanco */
+  color: #000000;              /* texto negro */
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 250px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 2px 6px rgba(253, 253, 253, 0.2);
+  z-index: 1000;
+  border-radius: 8px;
+}
+
+#carritoPanel h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000000; /* título oscuro */
+}
+
+#carritoPanel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#carritoPanel li {
+  padding: 6px 0;
+  border-bottom: 1px solid #000000;
+  font-size: 14px;
+  color: #000000; /* productos en negro */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#carritoPanel button {
+  background: red;
+  color: #fff;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+#carritoPanel button:hover {
+  background: darkred;
+}
+
+.cart-item img {
+  width: 120px;   /* antes seguro estaba en 60px */
+  height: auto;
+  border-radius: 10px;
+  margin-right: 15px;
+}
+.cart-item h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.cart-item .price {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ff6600; /* Naranja o color destacado */
+}
